@@ -1,0 +1,490 @@
+/* =========================
+// variable
+// ========================= */
+// breakpoint
+$breakpoints: (
+    pc: 1400px,
+    pc-s: 1200px,
+    tb: 1024px,
+    sp: 900px,
+    ) !default;
+// /* =========================
+// mixin
+// ========================= */
+$breakpoint-mq: (
+    "pc": 'screen and (max-width: #{map-get($breakpoints, "pc")})',
+    "pc-s": 'screen and (max-width: #{map-get($breakpoints, "pc-s")})',
+    "tb": 'screen and (max-width: #{map-get($breakpoints, "tb")})',
+    "sp": 'screen and (max-width: #{map-get($breakpoints, "sp")})',
+    ) !default;
+
+@mixin mq($breakpoint) {
+    @media #{map-get($breakpoint-mq, $breakpoint)} {
+        @content;
+    }
+}
+
+body {
+    background-color: #f0f0f0;
+    color: #333;
+    font-size: 0.875rem;
+    font-family: "Hiragino Kaku Gothic ProN",
+        sans-serif;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    vertical-align: bottom;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: 32px;
+    letter-spacing: 0.3em;
+}
+
+.title {
+    position: relative;
+    padding-bottom: 40px;
+    margin-bottom: 4px;
+
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 19px;
+        transform: translateX(-50%
+        );
+    bottom: 12px;
+    width: 40px;
+    height: 1px;
+    background-color: #333;
+}
+
+&__en {
+    font-size: 32px;
+    letter-spacing: 0.43em;
+    margin-bottom: 11px;
+}
+
+}
+
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &__logo {
+        max-width: 78px;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    &__inner {
+        display: flex;
+        gap: 63px;
+        padding: 27px 0 27px 7%;
+        align-items: center;
+
+        @media (max-width:900px) {
+            flex-direction: column;
+            gap: 0;
+            padding: 15px 10px 19px 0;
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+    }
+
+    &__list {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    &__contact {
+        border: 1px solid black;
+        background-color: black;
+        padding: 31px 57px;
+        color: white;
+
+        @include mq(sp) {
+            display: none;
+        }
+    }
+}
+
+.news {
+
+    &__mv {
+        height: 600px;
+        object-fit: cover;
+        margin-bottom: 100px;
+
+        @include mq(sp) {
+            margin-bottom: 80px;
+        }
+    }
+
+    &__container {
+        padding: 19px 0 111px 0;
+
+        @include mq(sp) {
+            padding: 0 17px;
+            margin-bottom: 71px;
+        }
+
+    }
+
+    &__wrap {
+        display: flex;
+        justify-content: left;
+        padding-top: 59px;
+        line-height: 2.5;
+
+        @include mq(sp) {
+            flex-direction: column;
+            padding-top: 31px;
+            line-height: 1.8;
+            gap: 24px;
+        }
+    }
+
+    &__list {
+        position: relative;
+        line-height: 1;
+        max-width: 333px;
+        width: 100%;
+        padding-left: 20px;
+
+        @include mq(sp) {
+            padding-left: 0;
+        }
+
+        &:nth-of-type(1) {
+            padding-left: 0;
+        }
+
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: -12px;
+            right: 0px;
+            width: 1px;
+            height: 80px;
+            background-color: #333;
+
+            @include mq(sp) {
+                content: none;
+            }
+        }
+
+        &:nth-of-type(3)::before {
+            display: none;
+        }
+    }
+}
+
+.date {
+    padding-bottom: 22px;
+
+    @include mq(sp) {
+        margin-bottom: 0;
+    }
+
+    &__wrap {
+        display: flex;
+        gap: 9px;
+
+        @include mq(sp) {
+            margin-bottom: 5px;
+        }
+    }
+
+    &__guide {
+        background-color: black;
+        color: white;
+        padding: 2px 4px;
+
+        @include mq(sp) {
+            padding: 0 4px;
+        }
+    }
+}
+
+.about {
+    display: flex;
+    margin-bottom: 126px;
+
+    @include mq(sp) {
+        flex-direction: column;
+        margin-bottom: 78px;
+    }
+
+    &__img {
+        width: 100%;
+        max-width: 770px;
+        height: 400px;
+        object-fit: cover;
+
+        @include mq(sp) {
+            height: 300px;
+        }
+    }
+
+    &__wrap {
+        width: 45%;
+        padding: 182px 5% 0 5%;
+
+        @include mq(sp) {
+            width: 100%;
+            padding-top: 29px;
+        }
+    }
+
+    &__txt {
+        padding-top: 11px;
+        line-height: 1.8;
+
+        @include mq(sp) {
+            line-height: 1.9;
+        }
+
+        &:nth-of-type(1) {
+            padding-top: 53px;
+            padding-top: 0;
+
+            @include mq(sp) {
+                padding-top: 22px;
+            }
+        }
+    }
+}
+
+.business {
+    margin-bottom: 113px;
+
+    @include mq(sp) {
+        margin-bottom: 40px;
+    }
+
+    &__container {
+        @include mq(sp) {
+            padding: 0 17px 0 17px;
+        }
+
+    }
+
+    &__wrap {
+        display: flex;
+        padding-top: 48px;
+        justify-content: space-between;
+        max-width: 800px;
+        margin: 0 auto;
+
+        @include mq(sp) {
+            flex-direction: column;
+            padding-top: 0;
+            padding-left: 17px;
+            padding-right: 17px;
+        }
+    }
+
+    &__left {
+        padding-top: 101px;
+
+        @include mq(sp) {
+            padding-top: 20px;
+        }
+
+        .item:nth-child(2) {
+            .item__img {
+                margin-bottom: 0;
+
+                @include mq(sp) {
+                    margin-bottom: 36px;
+                }
+            }
+        }
+    }
+}
+
+.item {
+
+    &__img {
+        max-width: 368px;
+        width: 100%;
+        margin-bottom: 56px;
+
+        @include mq(sp) {
+            margin-bottom: 38px;
+        }
+
+
+    }
+
+    &__ttl {
+        margin-bottom: 10px;
+        font-weight: bold;
+
+        &::before {
+            content: "-";
+            padding-right: 12px;
+        }
+    }
+}
+
+.company {
+
+    &__container {
+        max-width: 1100px;
+        display: flex;
+        margin-bottom: 128px;
+        position: relative;
+
+        @include mq(tb) {
+            flex-direction: column;
+            margin-bottom: 0;
+        }
+
+        @include mq(sp) {
+            width: 90%;
+        }
+    }
+
+    &__content {
+        background-color: white;
+        width: 567px;
+        height: 627px;
+        padding: 108px 5.1%;
+        margin-left: 33px;
+
+        @include mq(tb) {
+            width: 100%;
+            margin-left: 0;
+        }
+
+        @include mq(sp) {
+            padding: 42px 19px;
+            height: 666px;
+            margin: 0 auto;
+            margin-bottom: 22px;
+        }
+
+    }
+
+    &__image {
+        position: absolute;
+        right: 33px;
+        top: 118px;
+        width: 50%;
+
+        @include mq(tb) {
+            position: unset;
+            width: 100%;
+        }
+    }
+
+    &__img {
+        max-width: 547px;
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+
+        @include mq(tb) {
+            max-width: 100%;
+        }
+    }
+
+    &__info {
+        line-height: 1.4;
+        padding: 46px 0;
+
+        @include mq(sp) {
+            line-height: 1.76;
+            padding: 15px 0;
+        }
+
+        &-row:nth-child(6) &-data {
+            line-height: 2;
+
+            @include mq(sp) {
+                line-height: 1.8;
+            }
+        }
+
+        &-row {
+            padding-top: 1px;
+            display: flex;
+            gap: 30px;
+            margin-bottom: 10px;
+
+            @include mq(sp) {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        &-data {
+            @include mq(sp) {
+                padding-left: 14px;
+            }
+        }
+
+        &-label {
+            width: 56px;
+        }
+    }
+}
+
+.address {
+    background-color: white;
+
+    &__container {
+        background-color: white;
+        padding: 38px 0 38px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        @include mq(sp) {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 31px 16px
+        }
+    }
+
+    &__logo {
+
+        max-width: 78px;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    &__info-txt {
+        line-height: 1.5;
+    }
+}
+
+.footer {
+    background-color: white;
+
+    &__container {
+        padding-top: 3px;
+        padding-bottom: 53px;
+
+        @include mq(sp) {
+            padding: 7px 18px
+        }
+    }
+
+    &__ttl {
+        font-size: 10.3px;
+    }
+}
